@@ -2,10 +2,8 @@ package com.pocoos.controlcenter;
 
 import android.app.Activity;
 import android.os.Bundle;
-import android.graphics.Color;
-import android.view.Gravity;
-import android.widget.TextView;
-import android.widget.LinearLayout;
+import android.webkit.WebView;
+import android.webkit.WebSettings;
 
 public class MainActivity extends Activity {
 
@@ -13,26 +11,13 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setGravity(Gravity.CENTER);
-        layout.setBackgroundColor(Color.rgb(18, 20, 30));
+        WebView webView = new WebView(this);
 
-        TextView title = new TextView(this);
-        title.setText("POCO OS");
-        title.setTextColor(Color.WHITE);
-        title.setTextSize(32);
-        title.setGravity(Gravity.CENTER);
+        WebSettings settings = webView.getSettings();
+        settings.setJavaScriptEnabled(true);
 
-        TextView subtitle = new TextView(this);
-        subtitle.setText("Liquid Glass Control Center");
-        subtitle.setTextColor(Color.LTGRAY);
-        subtitle.setTextSize(16);
-        subtitle.setGravity(Gravity.CENTER);
+        webView.loadUrl("file:///android_asset/index.html");
 
-        layout.addView(title);
-        layout.addView(subtitle);
-
-        setContentView(layout);
+        setContentView(webView);
     }
 }
