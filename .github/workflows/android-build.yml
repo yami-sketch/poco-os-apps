@@ -31,12 +31,12 @@ jobs:
 
       - name: Build APK
         run: gradle :app:assembleDebug
-        - name: Inspect APK
+
+      - name: Inspect APK
         run: |
           APK="app/build/outputs/apk/debug/app-debug.apk"
           echo "Checking APK..."
           ls -lh "$APK"
-          file "$APK"
           sha256sum "$APK"
 
       - name: Save APK
