@@ -35,9 +35,17 @@ jobs:
       - name: Inspect APK
         run: |
           APK="app/build/outputs/apk/debug/app-debug.apk"
-          echo "Checking APK..."
+
+          echo "APK FILE DETAILS"
           ls -lh "$APK"
-          sha256sum "$APK"
+
+          echo "APK SIGNATURE"
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | head -n 1)
+          "$APKSIGNER" verify --verbose "$APK"
+
+          echo "APK PACKAGE DETAILS"
+          AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt -type f | head -n 1)
+          "$AAPT" dump badging "$APK" | head -n 15
 
       - name: Save APK
         uses: actions/upload-artifact@v4
